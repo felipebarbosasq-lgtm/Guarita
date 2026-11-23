@@ -54,7 +54,7 @@ console.log('\n1. index.html aberto direto do disco (modo demonstração)');
   ok(await p.locator('.hero .slide').count() === 1 && await p.locator('#dots').count() === 0, 'abertura com uma única foto de capa');
   await p.evaluate(() => document.fonts.ready);
   ok(await p.evaluate(() => ['Cormorant Garamond', 'Jost', 'Oswald'].every(n => [...document.fonts].some(f => f.family.replace(/"/g, '') === n && f.status === 'loaded'))), 'fontes originais carregadas mesmo abrindo do disco');
-  ok((await p.locator('.hero h1').textContent()).replace(/\s+/g, ' ').trim() === 'Guarita Imobiliária', 'título "Guarita Imobiliária" mantido');
+  ok((await p.locator('.hero h1').textContent()).replace(/\s+/g, ' ').trim() === 'Imobiliária Guarita', 'título "Imobiliária Guarita" na abertura');
   ok((await p.locator('.slogan').innerText()) === 'A imobiliária da sua família.', 'slogan mantido');
   ok(await p.locator('.hero .cta a', { hasText: 'Ver imóveis' }).count() === 1 && await p.locator('.hero .cta a', { hasText: 'Falar com um especialista' }).count() === 1, 'dois botões originais');
   const loaded = await p.evaluate(() => [...document.querySelectorAll('.hero .slide img')].map(i => i.currentSrc.split('/').pop()));
