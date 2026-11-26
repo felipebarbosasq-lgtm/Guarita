@@ -159,6 +159,13 @@ no endereço também funciona). Traduz menus, botões, textos fixos e as frases 
 página do imóvel). Os dados cadastrados no painel (nome, descrição, bairro…) aparecem como foram escritos, e as
 mensagens que chegam no WhatsApp da Guarita continuam em português. Traduções ficam em `public/assets/js/i18n.js`.
 
+## 3.10 Ícone e "aplicativo" na tela de início
+Ícone "Café e ouro" (prédio da logo em dourado sobre marrom-café). Aparece na aba do navegador, nos favoritos e na
+tela de início (iPhone/iPad: Compartilhar → Adicionar à Tela de Início; Android: Adicionar à tela inicial/Instalar).
+Aberto pelo ícone, o site abre em tela cheia como aplicativo. O painel (`/admin`) tem o próprio atalho "Guarita Painel".
+Arquivos em `public/assets/img/icones`, manifestos em `public/manifest.webmanifest` e `public/admin/manifest.webmanifest`.
+Para refazer os ícones: `node tools/gerar_icones.mjs`.
+
 ## 4. Painel administrativo (`/admin/`)
 - Login com e-mail e senha individuais; "Esqueci minha senha" envia um link de redefinição.
 - **Lista:** pesquisa por nome, cidade, bairro ou código; filtro (publicados, não publicados, destaque);

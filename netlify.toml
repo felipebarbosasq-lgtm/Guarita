@@ -51,3 +51,10 @@
   for = "/assets/js/config.js"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# ícone e "instalar como aplicativo"
+[[headers]]
+  for = "/*.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+    Cache-Control = "public, max-age=3600"

@@ -481,6 +481,23 @@ console.log('\n5b. Idiomas (Português, English, Español)');
   await ctx.close();
 }
 
+/* ================= 5c. ícone e aplicativo ================= */
+console.log('\n5c. Ícone e tela de início');
+{
+  const { ctx, p } = await page();
+  for (const [url, man, start] of [[SITE + '/', '/manifest.webmanifest', '/'], [SITE + '/admin/', '/admin/manifest.webmanifest', '/admin/']]) {
+    await p.goto(url);
+    const tags = await p.evaluate(() => ({ apple: document.querySelector('link[rel=apple-touch-icon]')?.href, man: document.querySelector('link[rel=manifest]')?.href, ico: document.querySelector('link[rel=icon]')?.href }));
+    ok(tags.man && new URL(tags.man).pathname === man, `${start}: manifesto ligado (${man})`);
+    const m = await (await p.request.get(tags.man)).json();
+    ok(m.start_url === start && m.display === 'standalone' && m.icons.some(i => i.sizes === '512x512' && i.purpose === 'maskable'), `${start}: abre como aplicativo, com ícones para Android`);
+    for (const u of [tags.apple, tags.ico, ...m.icons.map(i => new URL(i.src, url).href)]) {
+      const r = await p.request.get(u); ok(r.ok() && /image/.test(r.headers()['content-type'] || ''), `${start}: ícone disponível ${new URL(u).pathname}`);
+    }
+  }
+  await ctx.close();
+}
+
 /* ================= 6. responsividade e capturas ================= */
 console.log('\n6. Responsividade');
 const VIEWS = [['desktop-1920', { viewport: { width: 1920, height: 1080 } }], ['desktop-4k', { viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 }], ['notebook-1366', { viewport: { width: 1366, height: 768 } }],

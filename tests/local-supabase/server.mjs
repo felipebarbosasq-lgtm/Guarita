@@ -278,7 +278,7 @@ const HEADERS = [...fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8').mat
   .map(m => ({ re: new RegExp('^' + m[1].replace(/[.]/g, '\\.').replace(/\*/g, '.*') + '$'), h: Object.fromEntries([...m[2].matchAll(/([\w-]+) = "([^"]*)"/g)].map(x => [x[1], x[2]])) }));
 // no teste, o "Supabase" é local: a CSP aceita o endereço dele no lugar de *.supabase.co
 const aplicaHeaders = (p, r) => { for (const { re, h } of HEADERS) if (re.test(p)) for (const [k, v] of Object.entries(h)) r.headers.set(k, k === 'Content-Security-Policy' ? v.replace(/https:\/\/\*\.supabase\.co/g, `$& ${API}`) : v); return r; };
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml', '.svg': 'image/svg+xml' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 function serveFile(file, status = 200) {
   let body = fs.readFileSync(file);
   if (file.endsWith(path.join('assets', 'js', 'config.js')) && !DEMO) {

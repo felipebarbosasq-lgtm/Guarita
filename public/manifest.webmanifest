@@ -1,0 +1,17 @@
+{
+  "name": "Imobiliária Guarita",
+  "short_name": "Guarita",
+  "description": "A imobiliária da sua família. Imóveis em Balneário Camboriú, Itapema, Porto Belo, Praia Brava e Flórida.",
+  "lang": "pt-BR",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1f1810",
+  "theme_color": "#fbf9f5",
+  "icons": [
+    { "src": "/assets/img/icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
